@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model ChatTemplate {
+  id                 String   @id @default(cuid())
+  category           String
+  situationTitle     String
+  badResponse        String
+  goodResponse       String
+  traumaExplanation  String
+  isCustom           Boolean  @default(false)
+  createdAt          DateTime @default(now())
+}
+
+model TriggerLog {
+  id               String   @id @default(cuid())
+  date             DateTime @default(now())
+  triggerSource    String
+  emotionalScale   Int
+  durationMinutes  Int
+  wifeReaction     String
+  husbandAction    String
+  whatWorked       String
+  createdAt        DateTime @default(now())
+}
+
+model DailyHabit {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  isCompleted Boolean  @default(false)
+  updatedAt   DateTime @updatedAt
+}

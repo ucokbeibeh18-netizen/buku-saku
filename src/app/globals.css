@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --background: #f5f6f2;
+  --foreground: #243445;
+  --deep-teal: #2b5876;
+  --soft-emerald: #dceee5;
+  --warm-neutral: #f0ece4;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: #dceee5;
+  color: #244d43;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breath-orb {
+    transition: none !important;
+  }
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body {
+    background: #fff !important;
+    color: #111827 !important;
+    font-size: 10pt;
+  }
+
+  aside,
+  header,
+  nav,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    width: 100% !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+
+  .printable-report {
+    display: block !important;
+    color: #111827 !important;
+  }
+
+  .printable-entry {
+    break-inside: avoid;
+    border-color: #d1d5db !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+
+  .printable-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
