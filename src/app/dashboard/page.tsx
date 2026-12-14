@@ -10,10 +10,8 @@ import {
 import { BoundaryScripts } from "@/components/boundary-scripts";
 import { BreathingGuide } from "@/components/breathing-guide";
 import { HabitTracker } from "@/components/habit-tracker";
-import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = { title: "Dashboard" };
-export const dynamic = "force-dynamic";
 
 const protocolSteps = [
   {
@@ -34,7 +32,6 @@ const protocolSteps = [
 ];
 
 export default async function DashboardPage() {
-  const logCount = await prisma.triggerLog.count();
   const dateLabel = new Intl.DateTimeFormat("id-ID", {
     weekday: "long",
     day: "numeric",
@@ -132,7 +129,7 @@ export default async function DashboardPage() {
           </p>
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
             <span className="inline-flex items-center gap-2 text-xs text-slate-600">
-              <Volume2 size={15} /> {logCount} catatan refleksi tersimpan
+              <Volume2 size={15} /> Catatan refleksi tersedia di Jurnal
             </span>
             <Link
               href="/panduan-npd"

@@ -13,6 +13,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { triggerSources } from "@/lib/log-validation";
+import { apiFetch } from "@/lib/api-url";
 
 type TriggerLog = {
   id: string;
@@ -96,7 +97,7 @@ export function JournalDashboard() {
   useEffect(() => {
     let active = true;
 
-    fetch("/api/logs", { cache: "no-store" })
+    apiFetch("/api/logs", { cache: "no-store" })
       .then(async (response) => {
         if (!response.ok) {
           throw new Error(await getApiError(response));
@@ -172,7 +173,7 @@ export function JournalDashboard() {
     setIsSaving(true);
 
     try {
-      const response = await fetch("/api/logs", {
+      const response = await apiFetch("/api/logs", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -225,7 +226,7 @@ export function JournalDashboard() {
     setError(null);
 
     try {
-      const response = await fetch(`/api/logs/${log.id}`, {
+      const response = await apiFetch(`/api/logs/${log.id}`, {
         method: "DELETE",
       });
 

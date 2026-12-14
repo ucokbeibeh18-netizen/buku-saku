@@ -1,9 +1,15 @@
 import { prisma } from "@/lib/prisma";
+import { authorizeApiRequest } from "@/lib/api-auth";
 
 export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  const authorizationError = authorizeApiRequest(request);
+  if (authorizationError) {
+    return authorizationError;
+  }
+
   let body: unknown;
 
   try {

@@ -1,16 +1,10 @@
 import type { Metadata } from "next";
 import { BookOpenText, MessageCircleHeart } from "lucide-react";
 import { TemplateLibrary } from "@/components/template-library";
-import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = { title: "Kamus Validasi" };
-export const dynamic = "force-dynamic";
 
-export default async function KamusChatPage() {
-  const templates = await prisma.chatTemplate.findMany({
-    orderBy: { createdAt: "asc" },
-  });
-
+export default function KamusChatPage() {
   return (
     <div>
       <div className="mb-8">
@@ -38,7 +32,7 @@ export default async function KamusChatPage() {
         </p>
       </div>
 
-      <TemplateLibrary templates={templates} />
+      <TemplateLibrary templates={[]} />
     </div>
   );
 }

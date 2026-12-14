@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: ruang-aman-suami-api
+    runtime: node
+    plan: starter
+    buildCommand: npm ci && npx prisma generate && npm run build
+    startCommand: npx prisma migrate deploy && npm run db:seed && npm start
+    disk:
+      name: ruang-aman-suami-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_URL
+        value: file:/var/data/production.db
+      - key: FRONTEND_ORIGIN
+        value: https://ucokbeibeh18-netizen.github.io
+      - key: API_ACCESS_TOKEN
+        sync: false
+      - key: NEXT_PUBLIC_REQUIRE_API_AUTH
+        value: "true"

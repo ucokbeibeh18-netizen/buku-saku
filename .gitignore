@@ -40,6 +40,7 @@ prisma/*.db-journal
 
 # generated PWA service worker assets
 /public/sw.js
+/public/buku-saku/sw.js
 /public/workbox-*.js
 /public/worker-*.js
 

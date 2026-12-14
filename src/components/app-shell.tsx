@@ -11,6 +11,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { BackendAccessGate } from "@/components/backend-access-gate";
 import { InstallPWAButton } from "@/components/install-pwa-button";
 
 const navigation = [
@@ -85,6 +86,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
 
       <div className="lg:pl-[272px]">
+        <BackendAccessGate />
         <header className="flex h-[68px] items-center justify-between border-b border-slate-200/80 bg-[#fbfcfa] px-5 lg:hidden">
           <Link href="/dashboard" className="flex items-center gap-2.5">
             <span className="flex size-9 items-center justify-center rounded-xl bg-[#2b5876] text-white">

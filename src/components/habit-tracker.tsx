@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Check, RotateCcw, Sparkles } from "lucide-react";
+import { apiFetch } from "@/lib/api-url";
 
 type Habit = {
   id: string;
@@ -30,7 +31,7 @@ function isHabitList(value: unknown): value is Habit[] {
 }
 
 async function requestHabits(): Promise<Habit[]> {
-  const response = await fetch("/api/habits", { cache: "no-store" });
+  const response = await apiFetch("/api/habits", { cache: "no-store" });
   if (!response.ok) {
     throw new Error("Kebiasaan belum dapat dimuat. Coba muat ulang halaman.");
   }
@@ -88,7 +89,7 @@ export function HabitTracker() {
     setError(null);
 
     try {
-      const response = await fetch(`/api/habits/${habit.id}`, {
+      const response = await apiFetch(`/api/habits/${habit.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ isCompleted: !habit.isCompleted }),
@@ -125,7 +126,7 @@ export function HabitTracker() {
     try {
       const responses = await Promise.all(
         completedHabits.map((habit) =>
-          fetch(`/api/habits/${habit.id}`, {
+          apiFetch(`/api/habits/${habit.id}`, {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ isCompleted: false }),

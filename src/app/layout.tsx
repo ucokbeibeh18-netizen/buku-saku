@@ -3,6 +3,8 @@ import type { ReactNode } from "react";
 import { AppShell } from "@/components/app-shell";
 import "./globals.css";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
 export const metadata: Metadata = {
   applicationName: "Ruang Aman Suami",
   title: {
@@ -11,7 +13,7 @@ export const metadata: Metadata = {
   },
   description:
     "Panduan praktis untuk hadir dengan empati, menjaga batasan sehat, dan memahami pola pemicu bersama.",
-  manifest: "/manifest.webmanifest",
+  manifest: `${basePath}/manifest.webmanifest`,
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
@@ -20,23 +22,23 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: "/icons/icon.svg",
+        url: `${basePath}/icons/icon.svg`,
         type: "image/svg+xml",
       },
       {
-        url: "/icons/icon-192x192.png",
+        url: `${basePath}/icons/icon-192x192.png`,
         sizes: "192x192",
         type: "image/png",
       },
       {
-        url: "/icons/icon-512x512.png",
+        url: `${basePath}/icons/icon-512x512.png`,
         sizes: "512x512",
         type: "image/png",
       },
     ],
     apple: [
       {
-        url: "/icons/icon-192x192.png",
+        url: `${basePath}/icons/icon-192x192.png`,
         sizes: "192x192",
         type: "image/png",
       },

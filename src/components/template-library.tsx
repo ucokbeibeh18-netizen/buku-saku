@@ -16,6 +16,7 @@ import {
   type TemplateCategory,
 } from "@/lib/template-validation";
 import { ValidationSimulator } from "@/components/validation-simulator";
+import { apiFetch } from "@/lib/api-url";
 
 type TemplateItem = {
   id: string;
@@ -87,7 +88,7 @@ function TemplateEditor({
     setIsSaving(true);
 
     try {
-      const response = await fetch(
+      const response = await apiFetch(
         initialTemplate
           ? `/api/templates/${initialTemplate.id}`
           : "/api/templates",
@@ -268,6 +269,8 @@ export function TemplateLibrary({
   templates: TemplateItem[];
 }) {
   const [templates, setTemplates] = useState(initialTemplates);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [category, setCategory] = useState<CategoryFilter>("Semua");
   const [query, setQuery] = useState("");
   const [view, setView] = useState<"dictionary" | "simulator">("dictionary");
@@ -287,6 +290,41 @@ export function TemplateLibrary({
     },
     [],
   );
+
+  useEffect(() => {
+    let active = true;
+
+    apiFetch("/api/templates", { cache: "no-store" })
+      .then(async (response) => {
+        if (!response.ok) {
+          throw new Error(await responseError(response));
+        }
+
+        const data: unknown = await response.json();
+        if (!Array.isArray(data) || !data.every(isTemplateItem)) {
+          throw new Error("Data template dari server tidak valid.");
+        }
+
+        if (active) {
+          setTemplates(data);
+          setLoadError(null);
+        }
+      })
+      .catch((error: unknown) => {
+        if (active) {
+          setLoadError(getErrorMessage(error));
+        }
+      })
+      .finally(() => {
+        if (active) {
+          setIsLoading(false);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const filteredTemplates = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase("id-ID");
@@ -341,7 +379,7 @@ export function TemplateLibrary({
 
     setPendingDelete(template.id);
     try {
-      const response = await fetch(`/api/templates/${template.id}`, {
+      const response = await apiFetch(`/api/templates/${template.id}`, {
         method: "DELETE",
       });
 
@@ -481,10 +519,23 @@ export function TemplateLibrary({
             ))}
           </div>
 
-          {filteredTemplates.length === 0 ? (
+          {loadError && (
+            <p
+              role="alert"
+              className="mb-4 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800"
+            >
+              {loadError}
+            </p>
+          )}
+
+          {isLoading ? (
+            <p className="rounded-2xl bg-white p-6 text-center text-sm text-slate-500 ring-1 ring-slate-200/80">
+              Memuat kamus kalimat...
+            </p>
+          ) : filteredTemplates.length === 0 ? (
             <div className="rounded-2xl border border-dashed border-slate-300 bg-white/60 p-8 text-center text-sm text-slate-600">
               <p>Tidak ada skrip yang cocok dengan pencarian ini.</p>
-              {templates.length === 0 && (
+              {templates.length === 0 && !loadError && (
                 <button
                   type="button"
                   onClick={() => setEditor(null)}
