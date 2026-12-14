@@ -38,18 +38,6 @@ const withPWA = withPWAInit({
   },
 });
 
-const apiCorsHeaders = process.env.FRONTEND_ORIGIN
-  ? [
-      { key: "Access-Control-Allow-Origin", value: process.env.FRONTEND_ORIGIN },
-      { key: "Access-Control-Allow-Methods", value: "GET, POST, PATCH, DELETE, OPTIONS" },
-      {
-        key: "Access-Control-Allow-Headers",
-        value: "Authorization, Content-Type",
-      },
-      { key: "Vary", value: "Origin" },
-    ]
-  : [];
-
 const nextConfig: NextConfig = {
   ...(isGitHubPagesBuild
     ? {
@@ -57,13 +45,6 @@ const nextConfig: NextConfig = {
         basePath,
         assetPrefix: `${basePath}/`,
         trailingSlash: true,
-      }
-    : {}),
-  ...(!isGitHubPagesBuild && apiCorsHeaders.length > 0
-    ? {
-        async headers() {
-          return [{ source: "/api/:path*", headers: apiCorsHeaders }];
-        },
       }
     : {}),
   turbopack: {

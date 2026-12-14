@@ -1,13 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { validateTemplateInput } from "@/lib/template-validation";
-import { authorizeApiRequest } from "@/lib/api-auth";
 
-export async function GET(request: Request) {
-  const authorizationError = authorizeApiRequest(request);
-  if (authorizationError) {
-    return authorizationError;
-  }
-
+export async function GET() {
   const templates = await prisma.chatTemplate.findMany({
     orderBy: { createdAt: "asc" },
   });
@@ -16,11 +10,6 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const authorizationError = authorizeApiRequest(request);
-  if (authorizationError) {
-    return authorizationError;
-  }
-
   let body: unknown;
 
   try {

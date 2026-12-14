@@ -6,17 +6,6 @@ import path from "node:path";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const apiRoutes = path.join(root, "src/app/api");
 const apiBackup = path.join(root, "scripts/.github-pages-api-backup");
-const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL;
-
-if (
-  !apiBaseUrl ||
-  !URL.canParse(apiBaseUrl) ||
-  !apiBaseUrl.startsWith("https://")
-) {
-  throw new Error(
-    "Set NEXT_PUBLIC_API_BASE_URL to the HTTPS URL of the deployed backend before building GitHub Pages.",
-  );
-}
 
 await access(apiRoutes);
 try {
@@ -44,7 +33,7 @@ try {
           ...process.env,
           GITHUB_PAGES: "true",
           NEXT_PUBLIC_BASE_PATH: "/buku-saku",
-          NEXT_PUBLIC_REQUIRE_API_AUTH: "true",
+          NEXT_PUBLIC_LOCAL_ONLY: "true",
         },
       },
     );

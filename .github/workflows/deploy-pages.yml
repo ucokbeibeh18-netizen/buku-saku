@@ -29,9 +29,6 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Build static frontend
         run: npm run build:pages
-        env:
-          NEXT_PUBLIC_API_BASE_URL: https://ruang-aman-suami-api.onrender.com
-          NEXT_PUBLIC_REQUIRE_API_AUTH: "true"
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

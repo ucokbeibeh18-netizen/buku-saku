@@ -30,34 +30,20 @@ Kunjungi `/dashboard` dan `/panduan-npd` saat online setidaknya sekali agar
 halaman tersebut masuk cache offline. API dan jurnal pribadi tidak disimpan
 oleh strategi cache halaman.
 
-## Deployment hybrid: GitHub Pages + Render
+## Deployment GitHub Pages (mode lokal)
 
-GitHub Pages hanya menjalankan frontend statis. API Next.js dan database
-SQLite tetap berjalan sebagai backend terpisah di Render; tanpa backend,
-jurnal, kebiasaan, dan CRUD template tidak dapat menyimpan data.
+Workflow GitHub Actions menerbitkan versi statis secara otomatis setiap ada
+push ke `main`. GitHub Pages tidak menjalankan backend Next.js atau Prisma.
+Pada versi Pages, kebiasaan, catatan jurnal, dan template pribadi disimpan
+secara lokal di browser; data hanya ada di browser/perangkat tersebut dan
+tidak disinkronkan ke perangkat lain atau database Codespaces. Saat dijalankan
+di Codespaces dengan `npm run dev`, aplikasi tetap memakai API Next.js dan
+SQLite seperti sebelumnya.
 
-1. Buat layanan dari Blueprint Render dengan memilih `render.yaml` di repo.
-   Blueprint memakai Web Service `starter` dan persistent disk 1 GB untuk
-   menjaga SQLite tetap tersimpan. Sesuaikan paket/kapasitas disk dengan
-   kebutuhan dan biaya akun Render.
-2. Saat diminta, buat `API_ACCESS_TOKEN` yang panjang dan acak. Simpan sebagai
-   environment secret di Render saja—jangan masukkan ke GitHub, source code,
-   atau URL. Kode yang sama dimasukkan pengguna pada layar akses aplikasi.
-3. Pastikan URL backend Render adalah
-   `https://ruang-aman-suami-api.onrender.com`, sesuai konfigurasi workflow dan
-   `FRONTEND_ORIGIN` yang hanya mengizinkan origin GitHub Pages.
-4. Di pengaturan repository GitHub, buka **Settings → Pages** dan pilih
-   **GitHub Actions** sebagai sumber deploy.
-5. Jalankan workflow **Deploy static frontend to GitHub Pages** dari tab
-   **Actions**, atau push perubahan ke `main`. Setelah berhasil, buka
-   `https://ucokbeibeh18-netizen.github.io/buku-saku/`.
-
-Situs Pages mengirim permintaan API langsung ke Render melalui HTTPS. Setiap
-endpoint API memerlukan bearer token; kode akses disimpan di localStorage
-browser dan tidak dibundel ke frontend. Ini satu kode bersama, bukan akun
-pengguna individual. Hapus/rotasi token Render untuk mencabut akses dari semua
-perangkat. Data jurnal tetap berada di disk Render; ekspor/backup database
-secara teratur. GitHub Pages tidak menjalankan Prisma, API, atau database.
+Ekspor jurnal sebagai CSV secara berkala sebagai cadangan. Data browser dapat
+terhapus jika pengguna membersihkan data situs atau browser. Untuk
+mengaktifkan kembali sinkronisasi server di masa depan, diperlukan hosting
+backend dan database terpisah.
 
 ## Perintah berguna
 
@@ -67,8 +53,9 @@ secara teratur. GitHub Pages tidak menjalankan Prisma, API, atau database.
 - `npm run typecheck` — jalankan pemeriksaan TypeScript.
 - `npm run lint` — jalankan ESLint.
 
-Catatan jurnal disimpan di SQLite lokal. Jangan memasukkan informasi pribadi
-atau sensitif yang tidak diperlukan.
+Di Codespaces, catatan jurnal disimpan di SQLite lokal. Di GitHub Pages, data
+disimpan di localStorage browser. Jangan memasukkan informasi pribadi atau
+sensitif yang tidak diperlukan.
 
 ## Dashboard dan API kebiasaan
 

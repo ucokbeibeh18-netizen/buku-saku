@@ -1,13 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { validateTriggerLogInput } from "@/lib/log-validation";
-import { authorizeApiRequest } from "@/lib/api-auth";
 
-export async function GET(request: Request) {
-  const authorizationError = authorizeApiRequest(request);
-  if (authorizationError) {
-    return authorizationError;
-  }
-
+export async function GET() {
   const logs = await prisma.triggerLog.findMany({
     orderBy: [{ date: "desc" }, { createdAt: "desc" }],
   });
@@ -16,11 +10,6 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const authorizationError = authorizeApiRequest(request);
-  if (authorizationError) {
-    return authorizationError;
-  }
-
   let body: unknown;
 
   try {

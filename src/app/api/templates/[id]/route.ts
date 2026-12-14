@@ -1,16 +1,10 @@
 import { prisma } from "@/lib/prisma";
 import { validateTemplateInput } from "@/lib/template-validation";
-import { authorizeApiRequest } from "@/lib/api-auth";
 
 export async function PATCH(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  const authorizationError = authorizeApiRequest(request);
-  if (authorizationError) {
-    return authorizationError;
-  }
-
   const { id } = await params;
   const template = await prisma.chatTemplate.findUnique({ where: { id } });
 
@@ -56,11 +50,6 @@ export async function DELETE(
   request: Request,
   { params }: { params: Promise<{ id: string }> },
 ) {
-  const authorizationError = authorizeApiRequest(request);
-  if (authorizationError) {
-    return authorizationError;
-  }
-
   const { id } = await params;
   const template = await prisma.chatTemplate.findUnique({ where: { id } });
 

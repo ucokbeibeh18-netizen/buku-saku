@@ -11,8 +11,9 @@ import {
   Sparkles,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import { BackendAccessGate } from "@/components/backend-access-gate";
 import { InstallPWAButton } from "@/components/install-pwa-button";
+
+const isLocalOnly = process.env.NEXT_PUBLIC_LOCAL_ONLY === "true";
 
 const navigation = [
   { href: "/dashboard", label: "Dashboard", icon: House },
@@ -86,7 +87,6 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
 
       <div className="lg:pl-[272px]">
-        <BackendAccessGate />
         <header className="flex h-[68px] items-center justify-between border-b border-slate-200/80 bg-[#fbfcfa] px-5 lg:hidden">
           <Link href="/dashboard" className="flex items-center gap-2.5">
             <span className="flex size-9 items-center justify-center rounded-xl bg-[#2b5876] text-white">
@@ -103,6 +103,13 @@ export function AppShell({ children }: { children: ReactNode }) {
         </header>
 
         <main className="mx-auto min-h-screen max-w-6xl px-5 pb-28 pt-7 sm:px-8 lg:px-10 lg:pb-12 lg:pt-10">
+          {isLocalOnly && (
+            <p className="mb-5 rounded-xl border border-[#d9e8e2] bg-[#edf4f0] px-4 py-3 text-xs leading-5 text-[#335d50]">
+              Data jurnal, kebiasaan, dan template tersimpan hanya di browser
+              ini; tidak disinkronkan ke perangkat lain. Ekspor jurnal secara
+              berkala sebagai cadangan.
+            </p>
+          )}
           {children}
           <footer className="mt-14 border-t border-slate-200 pt-5 text-xs leading-5 text-slate-500">
             Ruang Aman adalah alat bantu refleksi, bukan pengganti bantuan
