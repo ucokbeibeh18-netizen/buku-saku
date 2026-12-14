@@ -22,8 +22,9 @@ export default function PanduanNpdPage() {
           Memahami tanpa kehilangan diri.
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
-          Pengalaman setelah relasi yang menyakitkan berbeda pada setiap orang.
-          Gunakan materi ini sebagai bahan refleksi, bukan label atau diagnosis.
+          Pelajari ringkasan teori trauma kompleks, attachment, parentifikasi,
+          dan validasi—dilengkapi sumber bacaan. Kerangka ini membantu memahami
+          kemungkinan pengalaman, bukan memberi label atau diagnosis.
         </p>
       </div>
 

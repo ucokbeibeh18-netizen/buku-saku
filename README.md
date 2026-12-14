@@ -91,5 +91,7 @@ dihapus, ekspor CSV, dan ringkasan ramah cetak. Data jurnal dapat diakses lewat:
 - `POST /api/logs` — menyimpan refleksi tervalidasi.
 - `DELETE /api/logs/:id` — menghapus satu catatan.
 
-Halaman Panduan NPD menjelaskan istilah dan pola secara umum, bukan sebagai
-diagnosis, serta menyediakan naskah obrolan damai yang bisa disalin.
+Halaman Panduan NPD merangkum teori trauma kompleks, attachment, parentifikasi,
+validasi DBT, dan pendekatan trauma-informed dengan tautan sumber bacaan.
+Materinya bersifat edukasi, bukan diagnosis atau pengganti terapi, serta
+menyediakan naskah obrolan damai yang bisa disalin.
